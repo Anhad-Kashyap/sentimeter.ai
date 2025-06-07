@@ -1,0 +1,73 @@
+import os
+import time
+import numpy as np
+import sounddevice as sd
+from scipy.io.wavfile import write
+from datetime import datetime
+
+# ========== CONFIG ==========
+fs = 44100               # Sample rate
+chunk_duration = 1      # seconds per audio chunk
+silence_limit = 15       # stop recording after 5 seconds of silence
+volume_threshold = 500  # adjust as needed
+
+# ========== Volume Check ==========
+def is_loud(data, threshold):
+    return np.abs(data).mean() > threshold
+
+# ========== Main ==========
+def main():
+    print("🎤 Voice-activated recorder started...")
+
+    buffer = []
+    silent_chunks = 0
+    recording = False
+
+    try:
+        while True:
+            audio_chunk = sd.rec(int(fs * chunk_duration), samplerate=fs, channels=1, dtype='int16')
+            sd.wait()
+            chunk_data = audio_chunk.flatten()
+            volume = int(np.abs(chunk_data).mean())
+            print(f"📈 Volume: {volume}")
+
+            if is_loud(chunk_data, volume_threshold):
+                if not recording:
+                    print("🎙 Voice detected! Recording started...")
+                    recording = True
+                    buffer = []
+                    silent_chunks = 0
+
+                buffer.append(chunk_data)
+                silent_chunks = 0
+
+            elif recording:
+                buffer.append(chunk_data)
+                silent_chunks += 1
+                print(f"🤫 Silence: {silent_chunks} sec")
+
+                if silent_chunks >= silence_limit:
+                    print("🛑 Silence limit reached. Saving...")
+
+                    now = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+                    folder = os.path.join("/home/pi/Desktop", "Recordings", now)
+                    os.makedirs(folder, exist_ok=True)
+
+                    audio_path = os.path.join(folder, "audio.wav")
+                    full_audio = np.concatenate(buffer)
+                    write(audio_path, fs, full_audio)
+
+                    print(f"✅ Audio saved: {audio_path}\n---")
+
+                    # Reset
+                    buffer = []
+                    recording = False
+                    silent_chunks = 0
+
+            time.sleep(0.1)
+
+    except KeyboardInterrupt:
+        print("\n🧹 Exiting...")
+
+if __name__ == "__main__":
+    main()
