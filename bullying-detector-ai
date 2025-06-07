@@ -1,0 +1,191 @@
+import os
+import time
+import numpy as np
+import sounddevice as sd
+from scipy.io.wavfile import write
+import speech_recognition as sr
+from datetime import datetime
+from transformers import pipeline
+import sib_api_v3_sdk
+from sib_api_v3_sdk.rest import ApiException
+from googletrans import Translator
+
+# ========== CONFIG ==========
+fs = 44100
+chunk_duration = 1
+silence_limit = 10
+volume_threshold = 80
+
+# ========== SETUP ==========
+translator = Translator()
+emotion_model = pipeline("text-classification", model="bhadresh-savani/distilbert-base-uncased-emotion")
+
+roman_hindi_keywords = [
+    "mujhe mara", "kisi ne mara", "dhakka diya", "dhakka mara", "chot lagi", "zakhmi ho gaya", "pair pe mara",
+    "peet diya", "punch maara", "lat maari", "maar diya", "mujhe chot lagi", "mujhe chot pahunchi",
+    "gali di", "gandi baat boli", "bura bola", "bura naam liya", "mazaak udaaya", "naam leke chidhaya", "badnaam kiya",
+    "dhamki di", "dhmki di", "mujhe dhamkaya", "gusse mein dhamki di", "badtameezi ki",
+    "tang kiya", "chidhaya", "sab chidhate hain", "mazaak banaya", "akela mehsoos hota hai", "dukhi hoon", "rona aata hai",
+    "ignore kiya", "mujhse koi baat nahi karta", "baat nahi karte", "akela chod diya", "mujhe alag rakha",
+    "dar lagta hai", "dar lag raha hai", "school jaane ka mann nahi", "darta hoon", "gussa ho gaya", "mujhe gussa aaya",
+    "gussa karta hai", "har baar daantta hai", "chillaata hai", "nafrat karta hai",
+    "online mazaak udaaya", "photo bhej di", "group mein nahi liya", "group se nikaal diya", "comments mein chidhaya",
+    "status lagaya mere baare mein", "sab haste hain mujh pe", "reel banayi meri", "video viral kar diya",
+    "main bekar hoon", "mujh mein kuch khas nahi", "main akela hoon", "main kisi ka nahi", "mujhe koi nahi samajhta",
+    "sab mujhe neecha dikhate hain", "sab mujhe kamzor samajhte hain", "mujhe kuch bhi nahi aata",
+    "main akela pad gaya", "mujhe doston ki zarurat hai", "mujhe koi nahi poochhta", "mujhe samajh nahi aata", "main thak gaya hoon",
+]
+
+BREVO_API_KEY = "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"  # Replace with real key
+EMAIL_SENDER = "admin@nextgenartech.in"
+EMAIL_RECEIVER = "example@example.com"
+EMAIL_SUBJECT = "🚨 Bullying Alert - Immediate Attention Required"
+
+# ========== Wait for Mic ==========
+def wait_for_usb_mic(timeout=60):
+    print("⏳ Waiting for USB mic to become available...")
+    for _ in range(timeout):
+        for i, dev in enumerate(sd.query_devices()):
+            if dev['max_input_channels'] >= 1 and "USB" in dev['name']:
+                sd.default.device = (i, None)
+                print(f"🎧 Using input device: {dev['name']} (Index: {i})")
+                return True
+        time.sleep(1)
+    return False
+
+# ========== Email ==========
+def send_bullying_email(transcript, ai_label, confidence):
+    configuration = sib_api_v3_sdk.Configuration()
+    configuration.api_key['api-key'] = BREVO_API_KEY
+    api_instance = sib_api_v3_sdk.TransactionalEmailsApi(sib_api_v3_sdk.ApiClient(configuration))
+
+    html_content = f"""
+    <h2>🚨 Bullying Alert Detected</h2>
+    <p><strong>Time:</strong> {datetime.now()}</p>
+    <p><strong>Transcript:</strong> {transcript}</p>
+    <p><strong>Detection:</strong> {ai_label} (Confidence: {confidence:.2f})</p>
+    """
+
+    email = sib_api_v3_sdk.SendSmtpEmail(
+        to=[{"email": EMAIL_RECEIVER}],
+        sender={"email": EMAIL_SENDER, "name": "Bullying Detector AI"},
+        subject=EMAIL_SUBJECT,
+        html_content=html_content
+    )
+
+    try:
+        api_instance.send_transac_email(email)
+        print("📧 Email sent!")
+    except ApiException as e:
+        print("❌ Email error:", e)
+
+# ========== Speech to Text ==========
+def convert_audio_to_text(path):
+    recognizer = sr.Recognizer()
+    with sr.AudioFile(path) as source:
+        audio_data = recognizer.record(source)
+        try:
+            text = recognizer.recognize_google(audio_data, language="en-IN")
+            print("📝 Transcribed Text:", text)
+            return text
+        except:
+            try:
+                text = recognizer.recognize_google(audio_data, language="hi-IN")
+                print("📝 Transcribed Text (Hindi):", text)
+                return text
+            except:
+                print("❌ Could not recognize audio.")
+                return ""
+
+# ========== Bullying Detection ==========
+def detect_bullying(text):
+    if not text.strip():
+        return False
+
+    text_lower = text.lower()
+
+    for word in roman_hindi_keywords:
+        if word in text_lower:
+            print(f"🚨 Keyword Match: {word}")
+            send_bullying_email(text, f"Keyword: {word}", 1.0)
+            return True
+
+    # Optional: Translate to English if needed
+    if any(c not in "abcdefghijklmnopqrstuvwxyz0123456789 " for c in text_lower):
+        try:
+            text_lower = translator.translate(text, src='auto', dest='en').text
+            print("🌐 Translated:", text_lower)
+        except Exception as e:
+            print(f"⚠️ Translation failed: {e}")
+            return False
+
+    result = emotion_model(text_lower)[0]
+    label = result['label']
+    score = result['score']
+    print(f"🔍 AI: {label} (Confidence: {score:.2f})")
+
+    if label.lower() in ['anger', 'fear', 'sadness', 'disgust'] and score > 0.7:
+        send_bullying_email(text, label, score)
+        return True
+
+    print("✅ No bullying detected.")
+    return False
+
+# ========== Volume Check ==========
+def is_loud(data, threshold):
+    return np.abs(data).mean() > threshold
+
+# ========== Main ==========
+def main():
+    if not wait_for_usb_mic():
+        print("❌ USB mic not found.")
+        return
+
+    print("🎤 Bullying Detector Started (English + Hindi)\n")
+
+    buffer, silent_chunks = [], 0
+    recording = False
+
+    try:
+        while True:
+            chunk = sd.rec(int(fs * chunk_duration), samplerate=fs, channels=1, dtype='int16')
+            sd.wait()
+            flat = chunk.flatten()
+            volume = int(np.abs(flat).mean())
+            print(f"📈 Volume: {volume}")
+
+            if is_loud(flat, volume_threshold):
+                if not recording:
+                    print("🎙 Recording started...")
+                    buffer, silent_chunks = [], 0
+                    recording = True
+                buffer.append(flat)
+            elif recording:
+                buffer.append(flat)
+                silent_chunks += 1
+                print(f"🤫 Silence: {silent_chunks}s")
+                if silent_chunks >= silence_limit:
+                    print("🛑 Silence limit. Saving...")
+
+                    now = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+                    folder = os.path.join("Recordings", now)
+                    os.makedirs(folder, exist_ok=True)
+
+                    audio_path = os.path.join(folder, "audio.wav")
+                    write(audio_path, fs, np.concatenate(buffer))
+
+                    text = convert_audio_to_text(audio_path)
+                    with open(os.path.join(folder, "text.txt"), "w", encoding="utf-8") as f:
+                        f.write(text)
+
+                    detect_bullying(text)
+                    print(f"✅ Saved to: {folder}\n---")
+                    buffer, recording, silent_chunks = [], False, 0
+
+            time.sleep(0.1)
+
+    except KeyboardInterrupt:
+        print("🧹 Exiting...")
+
+if __name__ == "__main__":
+    main()
