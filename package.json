@@ -1,5 +1,6 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
+    "name": "sentimeter-ai",
     "private": true,
     "type": "module",
     "scripts": {

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('centimiter.name') }} with Mito ✦</title>
+    <title>{{ config('sentimeter.name') }} with Mito ✦</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -21,10 +21,10 @@
     <header class="sticky top-0 z-40 border-b border-white/60 bg-white/75 backdrop-blur-xl">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
             <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5">
-                <img src="{{ config('centimiter.agent_avatar') }}" alt="Mito"
+                <img src="{{ config('sentimeter.agent_avatar') }}" alt="Mito"
                     class="mito-avatar h-9 w-9 shrink-0 rounded-full bg-white object-cover shadow-md ring-2 ring-indigo-100">
                 <span class="truncate text-base font-bold tracking-tight sm:text-lg">
-                    {{ config('centimiter.name') }} <span class="font-medium text-indigo-500">with Mito ✦</span>
+                    {{ config('sentimeter.name') }} <span class="font-medium text-indigo-500">with Mito ✦</span>
                 </span>
             </a>
 
@@ -93,7 +93,7 @@
                 <div class="relative overflow-hidden rounded-[2rem] bg-white/90 shadow-2xl shadow-indigo-600/15 ring-1 ring-white backdrop-blur">
                     <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
                         <div class="relative shrink-0">
-                            <img src="{{ config('centimiter.agent_avatar') }}" alt="Mito"
+                            <img src="{{ config('sentimeter.agent_avatar') }}" alt="Mito"
                                 class="mito-avatar h-11 w-11 rounded-full bg-white object-cover shadow-md ring-2 ring-indigo-100">
                             <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white"></span>
                         </div>
@@ -189,7 +189,7 @@
         {{-- Closing call to action --}}
         <section class="py-10" data-reveal>
             <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-10 text-center text-white shadow-xl shadow-indigo-600/25 sm:px-12">
-                <img src="{{ config('centimiter.agent_avatar') }}" alt=""
+                <img src="{{ config('sentimeter.agent_avatar') }}" alt=""
                     class="mito-avatar mx-auto h-16 w-16 rounded-full bg-white object-cover shadow-lg ring-4 ring-white/30">
                 <h2 class="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">Whatever it is, you don't have to carry it alone.</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm text-indigo-100 sm:text-base">Mito is here any time — and makes sure a trusted adult knows when it matters.</p>
@@ -203,7 +203,7 @@
 
     <footer class="mt-6 border-t border-white/60 bg-white/70 backdrop-blur-xl">
         <div class="mx-auto max-w-6xl px-4 py-8 text-center text-xs leading-relaxed text-slate-500 sm:px-6">
-            {{ config('centimiter.name') }} is not a doctor, therapist, or emergency service. Crisis language is
+            {{ config('sentimeter.name') }} is not a doctor, therapist, or emergency service. Crisis language is
             detected automatically and always prompts advice to contact a trusted adult or a crisis line.
             If you or someone else is in immediate danger, contact your local emergency number.
         </div>

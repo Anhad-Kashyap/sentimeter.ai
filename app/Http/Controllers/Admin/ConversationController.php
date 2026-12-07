@@ -17,7 +17,7 @@ class ConversationController extends Controller
      */
     public function destroy(Conversation $conversation): RedirectResponse
     {
-        $disk = (string) config('centimiter.student_voice.disk', 'local');
+        $disk = (string) config('sentimeter.student_voice.disk', 'local');
 
         $paths = $conversation->messages()
             ->whereNotNull('voice_audio_path')

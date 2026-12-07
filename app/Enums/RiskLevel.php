@@ -5,7 +5,7 @@ namespace App\Enums;
 /**
  * How urgent a chat is for a human reviewer.
  *
- * The thresholds live in `config('centimiter.risk.risk_thresholds')`; this enum
+ * The thresholds live in `config('sentimeter.risk.risk_thresholds')`; this enum
  * only holds the ordering and the presentation label.
  */
 enum RiskLevel: string
@@ -43,7 +43,7 @@ enum RiskLevel: string
      */
     public static function fromScore(int $bullyScore): self
     {
-        $thresholds = config('centimiter.risk.risk_thresholds');
+        $thresholds = config('sentimeter.risk.risk_thresholds');
 
         return match (true) {
             $bullyScore >= $thresholds['critical'] => self::Critical,

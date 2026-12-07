@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $analysis->wasReported() ? 'Chat report' : 'Your chat summary' }} · {{ config('centimiter.name') }}</title>
+    <title>{{ $analysis->wasReported() ? 'Chat report' : 'Your chat summary' }} · {{ config('sentimeter.name') }}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8fafc;padding:24px 0;">
@@ -15,7 +15,7 @@
                 {{-- Header --}}
                 <tr>
                     <td style="padding:22px 24px;background-color:#4f46e5;background:linear-gradient(120deg,#4f46e5,#9333ea);">
-                        <span style="color:#ffffff;font-size:18px;font-weight:700;">✦ {{ config('centimiter.name') }}</span>
+                        <span style="color:#ffffff;font-size:18px;font-weight:700;">✦ {{ config('sentimeter.name') }}</span>
                         <p style="margin:4px 0 0;color:#e0e7ff;font-size:12px;">
                             {{ $isStaffAudience ? 'Student wellbeing report' : 'A summary of your conversation with Mito' }}
                         </p>

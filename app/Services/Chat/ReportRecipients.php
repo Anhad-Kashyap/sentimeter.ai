@@ -16,7 +16,7 @@ use App\Models\User;
  *   own address is used as a fallback when no guardian address is stored, so a
  *   report is never silently dropped.
  *
- * `centimiter.report.to_teachers` / `to_student` act as master switches for the
+ * `sentimeter.report.to_teachers` / `to_student` act as master switches for the
  * two channels, and `teachers_high_risk_only` still suppresses calm reports, so
  * a deployment can change the policy without a code change.
  */
@@ -34,12 +34,12 @@ class ReportRecipients
         }
 
         if ($user->canReviewChats()) {
-            if (! (bool) config('centimiter.report.to_teachers')) {
+            if (! (bool) config('sentimeter.report.to_teachers')) {
                 return [];
             }
 
             if (
-                (bool) config('centimiter.report.teachers_high_risk_only')
+                (bool) config('sentimeter.report.teachers_high_risk_only')
                 && ! $analysis->risk_level->needsHumanAttention()
             ) {
                 return [];
@@ -48,12 +48,12 @@ class ReportRecipients
             return array_values(array_unique(array_filter([$user->email])));
         }
 
-        if (! (bool) config('centimiter.report.to_student')) {
+        if (! (bool) config('sentimeter.report.to_student')) {
             return [];
         }
 
         if (
-            (bool) config('centimiter.report.teachers_high_risk_only')
+            (bool) config('sentimeter.report.teachers_high_risk_only')
             && ! $analysis->risk_level->needsHumanAttention()
         ) {
             return [];

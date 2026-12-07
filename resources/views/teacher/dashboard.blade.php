@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Review queue · '.config('centimiter.name'))
+@section('title', 'Review queue · '.config('sentimeter.name'))
 
 @section('content')
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">

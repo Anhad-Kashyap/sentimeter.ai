@@ -407,8 +407,8 @@ class ConversationReportingTest extends TestCase
     #[Test]
     public function teachers_can_be_limited_to_high_risk_reports_only(): void
     {
-        config()->set('centimiter.report.teachers_high_risk_only', true);
-        config()->set('centimiter.report.to_student', false);
+        config()->set('sentimeter.report.teachers_high_risk_only', true);
+        config()->set('sentimeter.report.to_student', false);
 
         $student = User::factory()->students()->create([
             'email' => 'amara@school.test',
@@ -432,7 +432,7 @@ class ConversationReportingTest extends TestCase
     #[Test]
     public function the_parent_copy_can_be_switched_off(): void
     {
-        config()->set('centimiter.report.to_student', false);
+        config()->set('sentimeter.report.to_student', false);
 
         $student = User::factory()->students()->create([
             'email' => 'amara@school.test',

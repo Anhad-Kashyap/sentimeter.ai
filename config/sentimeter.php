@@ -12,17 +12,17 @@ return [
     |
     */
 
-    'name' => env('CENTIMER_AI_NAME', 'Centimiter AI'),
+    'name' => env('SENTIMETER_AI_NAME', 'Sentimeter.ai'),
 
     // The friendly agent students actually talk to inside the product.
-    'agent_name' => env('CENTIMER_AI_AGENT_NAME', 'Mito'),
+    'agent_name' => env('SENTIMETER_AI_AGENT_NAME', 'Mito'),
 
     // Mito's cute 3D face, shown in the chat next to every assistant message.
-    'agent_avatar' => env('CENTIMER_AI_AGENT_AVATAR', '/images/mito/mito-star.png'),
+    'agent_avatar' => env('SENTIMETER_AI_AGENT_AVATAR', '/images/mito/mito-star.png'),
 
     'site' => [
-        'url' => env('CENTIMER_AI_SITE_URL', env('APP_URL', 'http://localhost')),
-        'name' => env('CENTIMER_AI_SITE_NAME', env('APP_NAME', 'Centimiter AI')),
+        'url' => env('SENTIMETER_AI_SITE_URL', env('APP_URL', 'http://localhost')),
+        'name' => env('SENTIMETER_AI_SITE_NAME', env('APP_NAME', 'Sentimeter.ai')),
     ],
 
     /*
@@ -40,18 +40,18 @@ return [
     */
 
     'gateway' => [
-        'base_url' => rtrim(env('CENTIMER_AI_BASE_URL', 'https://api.xkiro.com/v1'), '/'),
-        'api_key' => env('CENTIMER_AI_API_KEY'),
-        'model' => env('CENTIMER_AI_MODEL', 'qwen/qwen-plus-2025-07-28:free'),
+        'base_url' => rtrim(env('SENTIMETER_AI_BASE_URL', 'https://api.xkiro.com/v1'), '/'),
+        'api_key' => env('SENTIMETER_AI_API_KEY'),
+        'model' => env('SENTIMETER_AI_MODEL', 'qwen/qwen-plus-2025-07-28:free'),
         'fallback_models' => array_values(array_filter(array_map(
             'trim',
-            explode(',', (string) env('CENTIMER_AI_FALLBACK_MODELS', 'mistralai/ministral-14b,qwen/qwen3-omni-flash:free,mistralai/mistral-small-2603')),
+            explode(',', (string) env('SENTIMETER_AI_FALLBACK_MODELS', 'mistralai/ministral-14b,qwen/qwen3-omni-flash:free,mistralai/mistral-small-2603')),
         ))),
-        'connect_timeout' => (int) env('CENTIMER_AI_CONNECT_TIMEOUT', 5),
-        'timeout' => (int) env('CENTIMER_AI_TIMEOUT', 60),
-        'max_tokens' => (int) env('CENTIMER_AI_MAX_TOKENS', 1024),
-        'temperature' => (float) env('CENTIMER_AI_TEMPERATURE', 0.7),
-        'attempts' => (int) env('CENTIMER_AI_ATTEMPTS', 2),
+        'connect_timeout' => (int) env('SENTIMETER_AI_CONNECT_TIMEOUT', 5),
+        'timeout' => (int) env('SENTIMETER_AI_TIMEOUT', 60),
+        'max_tokens' => (int) env('SENTIMETER_AI_MAX_TOKENS', 1024),
+        'temperature' => (float) env('SENTIMETER_AI_TEMPERATURE', 0.7),
+        'attempts' => (int) env('SENTIMETER_AI_ATTEMPTS', 2),
     ],
 
     /*
@@ -67,10 +67,10 @@ return [
     */
 
     'chat' => [
-        'idle_timeout_minutes' => (int) env('CENTIMER_AI_IDLE_TIMEOUT_MINUTES', 1),
-        'history_messages' => (int) env('CENTIMER_AI_HISTORY_MESSAGES', 30),
-        'max_input_length' => (int) env('CENTIMER_AI_MAX_INPUT_LENGTH', 4000),
-        'max_voice_input_length' => (int) env('CENTIMER_AI_MAX_VOICE_INPUT_LENGTH', 8000),
+        'idle_timeout_minutes' => (int) env('SENTIMETER_AI_IDLE_TIMEOUT_MINUTES', 1),
+        'history_messages' => (int) env('SENTIMETER_AI_HISTORY_MESSAGES', 30),
+        'max_input_length' => (int) env('SENTIMETER_AI_MAX_INPUT_LENGTH', 4000),
+        'max_voice_input_length' => (int) env('SENTIMETER_AI_MAX_VOICE_INPUT_LENGTH', 8000),
     ],
 
     /*
@@ -86,13 +86,13 @@ return [
     */
 
     'voice' => [
-        'enabled' => (bool) env('CENTIMER_AI_VOICE_ENABLED', true),
-        'model' => env('CENTIMER_AI_VOICE_MODEL', 'xkiro-voice'),
-        'default' => env('CENTIMER_AI_VOICE', 'british-female'),
-        'speed' => (float) env('CENTIMER_AI_VOICE_SPEED', 1.0),
-        'format' => env('CENTIMER_AI_VOICE_FORMAT', 'mp3'),
-        'timeout' => (int) env('CENTIMER_AI_VOICE_TIMEOUT', 30),
-        'max_chars' => (int) env('CENTIMER_AI_VOICE_MAX_CHARS', 1500),
+        'enabled' => (bool) env('SENTIMETER_AI_VOICE_ENABLED', true),
+        'model' => env('SENTIMETER_AI_VOICE_MODEL', 'xkiro-voice'),
+        'default' => env('SENTIMETER_AI_VOICE', 'british-female'),
+        'speed' => (float) env('SENTIMETER_AI_VOICE_SPEED', 1.0),
+        'format' => env('SENTIMETER_AI_VOICE_FORMAT', 'mp3'),
+        'timeout' => (int) env('SENTIMETER_AI_VOICE_TIMEOUT', 30),
+        'max_chars' => (int) env('SENTIMETER_AI_VOICE_MAX_CHARS', 1500),
         'voices' => [
             'british-female' => 'British Female (Mito default)',
             'charming-female' => 'Charming Female',
@@ -115,9 +115,9 @@ return [
     */
 
     'student_voice' => [
-        'disk' => env('CENTIMER_AI_STUDENT_VOICE_DISK', 'local'),
-        'directory' => env('CENTIMER_AI_STUDENT_VOICE_DIR', 'voice-messages'),
-        'max_size_kb' => (int) env('CENTIMER_AI_STUDENT_VOICE_MAX_KB', 10240),
+        'disk' => env('SENTIMETER_AI_STUDENT_VOICE_DISK', 'local'),
+        'directory' => env('SENTIMETER_AI_STUDENT_VOICE_DIR', 'voice-messages'),
+        'max_size_kb' => (int) env('SENTIMETER_AI_STUDENT_VOICE_MAX_KB', 10240),
     ],
 
     /*
@@ -132,12 +132,12 @@ return [
     */
 
     'report' => [
-        'mailer' => env('CENTIMER_AI_REPORT_MAIL_MAILER'), // null = the app default mailer
-        'to_student' => (bool) env('CENTIMER_AI_REPORT_TO_STUDENT', true),
-        'to_teachers' => (bool) env('CENTIMER_AI_REPORT_TO_TEACHERS', true),
-        'teachers_high_risk_only' => (bool) env('CENTIMER_AI_ALERT_TEACHERS_ON_HIGH_RISK_ONLY', false),
-        'max_excerpt_length' => (int) env('CENTIMER_AI_REPORT_MAX_EXCERPT_LENGTH', 180),
-        'max_transcript_messages' => (int) env('CENTIMER_AI_REPORT_MAX_TRANSCRIPT_MESSAGES', 60),
+        'mailer' => env('SENTIMETER_AI_REPORT_MAIL_MAILER'), // null = the app default mailer
+        'to_student' => (bool) env('SENTIMETER_AI_REPORT_TO_STUDENT', true),
+        'to_teachers' => (bool) env('SENTIMETER_AI_REPORT_TO_TEACHERS', true),
+        'teachers_high_risk_only' => (bool) env('SENTIMETER_AI_ALERT_TEACHERS_ON_HIGH_RISK_ONLY', false),
+        'max_excerpt_length' => (int) env('SENTIMETER_AI_REPORT_MAX_EXCERPT_LENGTH', 180),
+        'max_transcript_messages' => (int) env('SENTIMETER_AI_REPORT_MAX_TRANSCRIPT_MESSAGES', 60),
     ],
 
     /*
@@ -152,11 +152,11 @@ return [
     */
 
     'risk' => [
-        'flag_score' => (int) env('CENTIMER_AI_RISK_FLAG_SCORE', 30),
+        'flag_score' => (int) env('SENTIMETER_AI_RISK_FLAG_SCORE', 30),
         'risk_thresholds' => [
-            'moderate' => (int) env('CENTIMER_AI_RISK_MODERATE', 30),
-            'high' => (int) env('CENTIMER_AI_RISK_HIGH', 60),
-            'critical' => (int) env('CENTIMER_AI_RISK_CRITICAL', 85),
+            'moderate' => (int) env('SENTIMETER_AI_RISK_MODERATE', 30),
+            'high' => (int) env('SENTIMETER_AI_RISK_HIGH', 60),
+            'critical' => (int) env('SENTIMETER_AI_RISK_CRITICAL', 85),
         ],
     ],
 
@@ -172,7 +172,7 @@ return [
     'crisis' => [
         'hotlines' => array_values(array_filter(array_map(
             'trim',
-            explode('|', (string) env('CENTIMER_AI_CRISIS_HOTLINES', 'Childline 0800 1111 (UK)')),
+            explode('|', (string) env('SENTIMETER_AI_CRISIS_HOTLINES', 'Childline 0800 1111 (UK)')),
         ))),
     ],
 

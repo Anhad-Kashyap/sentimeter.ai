@@ -1,7 +1,7 @@
 {{ $isStaffAudience ? 'STUDENT CHAT REPORT' : 'YOUR CHAT SUMMARY' }}
 {{ str_repeat('=', $isStaffAudience ? 18 : 17) }}
 
-{{ config('centimiter.name') }}
+{{ config('sentimeter.name') }}
 {{ $isStaffAudience ? 'Student wellbeing report' : 'A summary of your conversation' }}
 
 STUDENT
@@ -76,7 +76,7 @@ IF YOU EVER FEEL UNSAFE
 @endunless
 
 {{ str_repeat('-', 60) }}
-{{ config('centimiter.name') }} is an automated wellbeing support tool, not a doctor,
+{{ config('sentimeter.name') }} is an automated wellbeing support tool, not a doctor,
 therapist, or emergency service.
 @if ($isStaffAudience)
 Analysed by the model {{ $analysis->model_used ?? 'unknown' }}.

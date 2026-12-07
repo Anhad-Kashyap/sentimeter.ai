@@ -28,7 +28,7 @@ class ConversationIdleMonitor
 
     public function idleTimeoutMinutes(): int
     {
-        return max(1, (int) config('centimiter.chat.idle_timeout_minutes'));
+        return max(1, (int) config('sentimeter.chat.idle_timeout_minutes'));
     }
 
     /**

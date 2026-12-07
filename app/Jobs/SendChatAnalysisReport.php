@@ -59,7 +59,7 @@ class SendChatAnalysisReport implements ShouldQueue
             return;
         }
 
-        $mailer = config('centimiter.report.mailer');
+        $mailer = config('sentimeter.report.mailer');
 
         foreach ($this->audienceAddresses($addresses) as $audience => $audienceAddresses) {
             Mail::mailer($mailer)->to($audienceAddresses)->send(

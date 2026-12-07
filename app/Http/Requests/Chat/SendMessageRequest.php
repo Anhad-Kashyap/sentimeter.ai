@@ -53,7 +53,7 @@ class SendMessageRequest extends FormRequest
                 'required',
                 'string',
                 'min:1',
-                'max:'.config('centimiter.chat.max_voice_input_length'),
+                'max:'.config('sentimeter.chat.max_voice_input_length'),
             ],
             // Set by the browser when the message was spoken rather than typed.
             'is_voice' => ['sometimes', 'boolean'],
@@ -71,7 +71,7 @@ class SendMessageRequest extends FormRequest
             'voice_features.loudness_variability' => ['nullable', 'numeric', 'between:0,1'],
             'voice_features.pitch_hz' => ['nullable', 'numeric', 'between:0,2000'],
             'voice_features.pitch_variability' => ['nullable', 'numeric', 'between:0,1'],
-            'voice_audio' => ['nullable', 'file', 'max:'.config('centimiter.student_voice.max_size_kb'), 'mimetypes:audio/webm,audio/mp4,audio/mpeg,audio/ogg,audio/wav,audio/x-wav,audio/mp3,audio/aac,audio/m4a'],
+            'voice_audio' => ['nullable', 'file', 'max:'.config('sentimeter.student_voice.max_size_kb'), 'mimetypes:audio/webm,audio/mp4,audio/mpeg,audio/ogg,audio/wav,audio/x-wav,audio/mp3,audio/aac,audio/m4a'],
         ];
     }
 
@@ -99,7 +99,7 @@ class SendMessageRequest extends FormRequest
                     return;
                 }
 
-                $max = (int) config('centimiter.chat.max_input_length');
+                $max = (int) config('sentimeter.chat.max_input_length');
 
                 if (mb_strlen(trim((string) $this->input('content'))) > $max) {
                     $validator->errors()->add('content', "Please keep messages under {$max} characters.");

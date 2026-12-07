@@ -125,7 +125,7 @@ class ConversationAnalyzer
         try {
             return $this->modelReport($conversation, $studentMessages);
         } catch (AiGatewayException $exception) {
-            Log::warning('Centimiter analysis fell back to local scoring.', [
+            Log::warning('Sentimeter analysis fell back to local scoring.', [
                 'conversation_id' => $conversation->id,
                 'reason' => $exception->getMessage(),
             ]);
@@ -356,7 +356,7 @@ class ConversationAnalyzer
      */
     private function normaliseQuotes(array $reported, Collection $studentMessages): array
     {
-        $maxLength = (int) config('centimiter.report.max_excerpt_length');
+        $maxLength = (int) config('sentimeter.report.max_excerpt_length');
         $haystacks = $studentMessages->map(fn (Message $message): string => mb_strtolower($message->content));
 
         return collect($reported)
@@ -444,7 +444,7 @@ class ConversationAnalyzer
 
     private function exceedsFlagThreshold(int $bullyScore): bool
     {
-        return $bullyScore >= (int) config('centimiter.risk.flag_score');
+        return $bullyScore >= (int) config('sentimeter.risk.flag_score');
     }
 
     private function normaliseScore(mixed $value): int
@@ -479,7 +479,7 @@ class ConversationAnalyzer
                 $categories[$flag->value] ??= $flag;
 
                 $quotes[] = [
-                    'quote' => Str::limit($message->content, (int) config('centimiter.report.max_excerpt_length'), '…'),
+                    'quote' => Str::limit($message->content, (int) config('sentimeter.report.max_excerpt_length'), '…'),
                     'category' => $flag,
                     'why' => 'Matched an automatic keyword check for '.mb_strtolower($flag->label()).'.',
                 ];

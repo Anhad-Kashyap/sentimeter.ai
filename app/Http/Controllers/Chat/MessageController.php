@@ -161,8 +161,8 @@ class MessageController extends Controller
             return;
         }
 
-        $disk = (string) config('centimiter.student_voice.disk', 'local');
-        $directory = trim((string) config('centimiter.student_voice.directory', 'voice-messages'), '/');
+        $disk = (string) config('sentimeter.student_voice.disk', 'local');
+        $directory = trim((string) config('sentimeter.student_voice.directory', 'voice-messages'), '/');
 
         $path = $file->store("{$directory}/{$conversation->getKey()}", $disk);
 

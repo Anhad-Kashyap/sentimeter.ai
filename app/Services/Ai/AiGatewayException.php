@@ -24,7 +24,7 @@ class AiGatewayException extends RuntimeException
     public static function notConfigured(): self
     {
         return new self(
-            'No AI gateway API key is configured. Set CENTIMER_AI_API_KEY in your .env file.',
+            'No AI gateway API key is configured. Set SENTIMETER_AI_API_KEY in your .env file.',
         );
     }
 

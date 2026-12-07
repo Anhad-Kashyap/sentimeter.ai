@@ -76,7 +76,7 @@ class ChatAnalysisReport extends Mailable
                 'quotes' => collect($this->analysis->key_quotes ?? [])->filter(),
                 'recommendations' => $this->analysis->recommendationList(),
                 'transcript' => $this->fullTranscript(),
-                'appName' => config('centimiter.name'),
+                'appName' => config('sentimeter.name'),
             ],
         );
     }
@@ -124,7 +124,7 @@ class ChatAnalysisReport extends Mailable
         $risk = $this->analysis->risk_level;
 
         if (! $this->isStaffAudience()) {
-            return 'A summary of your chat with '.config('centimiter.name');
+            return 'A summary of your chat with '.config('sentimeter.name');
         }
 
         if ($risk === RiskLevel::Critical) {

@@ -126,7 +126,7 @@
                                     ? 'bg-indigo-50 text-slate-800 ring-1 ring-inset ring-indigo-200'
                                     : 'bg-slate-50 text-slate-600' }}">
                                     <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                                        {{ $isStudent ? $message->conversation->user->name : config('centimiter.name') }}
+                                        {{ $isStudent ? $message->conversation->user->name : config('sentimeter.name') }}
                                         @if ($message->emotion)
                                             · {{ $message->emotion->emoji() }} {{ $message->emotion->label() }}
                                         @endif

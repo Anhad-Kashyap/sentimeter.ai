@@ -42,7 +42,7 @@ class ChatAnalysisFactory extends Factory
             'key_quotes' => [],
             'summary' => fake()->sentence(12),
             'recommendations' => [],
-            'model_used' => config('centimiter.gateway.model'),
+            'model_used' => config('sentimeter.gateway.model'),
             'analyzed_at' => now(),
             'report_emailed_at' => null,
             'report_recipients' => null,

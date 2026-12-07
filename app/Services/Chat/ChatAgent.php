@@ -14,7 +14,7 @@ use App\Services\Ai\SchemaReader;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Drives a single exchange between a student and Centimiter AI.
+ * Drives a single exchange between a student and Sentimeter.ai.
  *
  * Each turn does three things, in this order:
  *
@@ -62,7 +62,7 @@ class ChatAgent
         try {
             [$reply, $signal] = $this->modelTurn($conversation, $student, $content, $lexicon);
         } catch (AiGatewayException $exception) {
-            Log::warning('Centimiter chat fell back to a scripted reply.', [
+            Log::warning('Sentimeter chat fell back to a scripted reply.', [
                 'conversation_id' => $conversation->id,
                 'reason' => $exception->getMessage(),
             ]);
@@ -213,7 +213,7 @@ class ChatAgent
      */
     private function isConcerning(EmotionSignal $signal): bool
     {
-        return $signal->isConcerning((int) config('centimiter.risk.flag_score'));
+        return $signal->isConcerning((int) config('sentimeter.risk.flag_score'));
     }
 
     private function crisisGuidance(): string
@@ -223,7 +223,7 @@ class ChatAgent
             'What you are describing sounds really heavy, and you should not have to carry it on your own.',
             'Please talk to a trusted adult today — a teacher, a parent, a school counsellor, or your form tutor — and tell them exactly what you just told me.',
             'If you feel you might act on these thoughts, please call emergency services or one of these lines right now: '
-                .implode('; ', config('centimiter.crisis.hotlines')).'.',
+                .implode('; ', config('sentimeter.crisis.hotlines')).'.',
         ])->implode(' ');
     }
 
@@ -238,7 +238,7 @@ class ChatAgent
      */
     private function fallbackReply(EmotionSignal $signal): string
     {
-        $agent = (string) config('centimiter.agent_name', 'Mito');
+        $agent = (string) config('sentimeter.agent_name', 'Mito');
 
         if ($signal->needsCrisisSupport) {
             return $this->crisisGuidance()."\n\n"

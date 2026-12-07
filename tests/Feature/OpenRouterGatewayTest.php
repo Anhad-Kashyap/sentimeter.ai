@@ -32,7 +32,7 @@ class OpenRouterGatewayTest extends TestCase
         ]);
 
         $this->assertSame('I hear you.', $response->content);
-        $this->assertSame(config('centimiter.gateway.model'), $response->model);
+        $this->assertSame(config('sentimeter.gateway.model'), $response->model);
         $this->assertFalse($response->usedFallback);
     }
 
@@ -53,10 +53,10 @@ class OpenRouterGatewayTest extends TestCase
         Http::assertSent(function (Request $request): bool {
             $body = $request->data();
 
-            return $body['model'] === config('centimiter.gateway.model')
+            return $body['model'] === config('sentimeter.gateway.model')
                 && count($body['messages']) === 2
                 && $request->hasHeader('Authorization', 'Bearer test-key')
-                && $request->hasHeader('X-Title', config('centimiter.name'));
+                && $request->hasHeader('X-Title', config('sentimeter.name'));
         });
     }
 
@@ -64,7 +64,7 @@ class OpenRouterGatewayTest extends TestCase
     public function it_points_at_the_configured_base_url(): void
     {
         $this->withApiKey();
-        config()->set('centimiter.gateway.base_url', 'https://xkiro.example/v1');
+        config()->set('sentimeter.gateway.base_url', 'https://xkiro.example/v1');
 
         Http::fake(['xkiro.example/*' => Http::response([
             'choices' => [['message' => ['content' => 'Hi from xkiro']]],
@@ -95,7 +95,7 @@ class OpenRouterGatewayTest extends TestCase
         $response = $this->gateway()->complete([['role' => 'user', 'content' => 'Hello']]);
 
         $this->assertSame('Reply from the fallback.', $response->content);
-        $this->assertSame(config('centimiter.gateway.fallback_models')[0], $response->model);
+        $this->assertSame(config('sentimeter.gateway.fallback_models')[0], $response->model);
         $this->assertTrue($response->usedFallback);
     }
 
@@ -134,7 +134,7 @@ class OpenRouterGatewayTest extends TestCase
     #[Test]
     public function it_says_how_to_fix_a_missing_api_key(): void
     {
-        config()->set('centimiter.gateway.api_key', null);
+        config()->set('sentimeter.gateway.api_key', null);
 
         try {
             $this->gateway()->complete([['role' => 'user', 'content' => 'Hello']]);
@@ -142,7 +142,7 @@ class OpenRouterGatewayTest extends TestCase
         } catch (AiGatewayException $exception) {
             // A student must never see a raw 401, and an operator needs to know
             // which setting is missing.
-            $this->assertStringContainsString('CENTIMER_AI_API_KEY', $exception->getMessage());
+            $this->assertStringContainsString('SENTIMETER_AI_API_KEY', $exception->getMessage());
         }
     }
 
@@ -165,15 +165,15 @@ class OpenRouterGatewayTest extends TestCase
     {
         $candidates = $this->gateway()->candidateModels();
 
-        $this->assertSame(config('centimiter.gateway.model'), $candidates[0]);
-        $this->assertContains(config('centimiter.gateway.fallback_models')[0], $candidates);
+        $this->assertSame(config('sentimeter.gateway.model'), $candidates[0]);
+        $this->assertContains(config('sentimeter.gateway.fallback_models')[0], $candidates);
     }
 
     #[Test]
     public function a_duplicate_fallback_is_not_repeated(): void
     {
-        config()->set('centimiter.gateway.fallback_models', [
-            config('centimiter.gateway.model'),
+        config()->set('sentimeter.gateway.fallback_models', [
+            config('sentimeter.gateway.model'),
             'qwen/qwen3.8-27b:free',
         ]);
 
@@ -192,7 +192,7 @@ class OpenRouterGatewayTest extends TestCase
 
     private function withApiKey(): void
     {
-        config()->set('centimiter.gateway.api_key', 'test-key');
-        config()->set('centimiter.gateway.attempts', 1);
+        config()->set('sentimeter.gateway.api_key', 'test-key');
+        config()->set('sentimeter.gateway.attempts', 1);
     }
 }

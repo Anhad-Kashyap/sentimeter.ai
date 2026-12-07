@@ -23,8 +23,8 @@ class MitoVoice
 
     public function isAvailable(): bool
     {
-        return (bool) config('centimiter.voice.enabled')
-            && filled(config('centimiter.gateway.api_key'));
+        return (bool) config('sentimeter.voice.enabled')
+            && filled(config('sentimeter.gateway.api_key'));
     }
 
     /**
@@ -41,7 +41,7 @@ class MitoVoice
 
         $voice = $this->resolveVoice($voice);
         $speed = $this->resolveSpeed($speed);
-        $config = config('centimiter.voice');
+        $config = config('sentimeter.voice');
 
         $text = mb_substr($text, 0, (int) $config['max_chars']);
 
@@ -57,7 +57,7 @@ class MitoVoice
             return Storage::disk('local')->path($path);
         }
 
-        $gateway = config('centimiter.gateway');
+        $gateway = config('sentimeter.gateway');
 
         try {
             $response = $this->http
@@ -97,8 +97,8 @@ class MitoVoice
 
     private function resolveVoice(?string $voice): string
     {
-        $voices = config('centimiter.voice.voices', []);
-        $default = (string) config('centimiter.voice.default');
+        $voices = config('sentimeter.voice.voices', []);
+        $default = (string) config('sentimeter.voice.default');
 
         return array_key_exists($voice, $voices) ? (string) $voice : $default;
     }
@@ -106,7 +106,7 @@ class MitoVoice
     private function resolveSpeed(?float $speed): float
     {
         if ($speed === null) {
-            return (float) config('centimiter.voice.speed', 1.0);
+            return (float) config('sentimeter.voice.speed', 1.0);
         }
 
         return min(4.0, max(0.25, $speed));

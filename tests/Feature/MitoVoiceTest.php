@@ -33,7 +33,7 @@ class MitoVoiceTest extends TestCase
         Http::assertSent(fn ($request) => $request->url() !== ''
             && str_ends_with((string) $request->url(), '/audio/speech')
             && $request['input'] === 'Hey, I am Mito!'
-            && $request['voice'] === config('centimiter.voice.default'));
+            && $request['voice'] === config('sentimeter.voice.default'));
     }
 
     #[Test]
@@ -68,7 +68,7 @@ class MitoVoiceTest extends TestCase
             ->postJson(route('speech'), ['text' => 'Hello there.', 'voice' => 'not-a-voice'])
             ->assertOk();
 
-        Http::assertSent(fn ($request) => $request['voice'] === config('centimiter.voice.default'));
+        Http::assertSent(fn ($request) => $request['voice'] === config('sentimeter.voice.default'));
     }
 
     #[Test]
@@ -92,7 +92,7 @@ class MitoVoiceTest extends TestCase
     public function the_human_voice_is_unavailable_without_an_api_key(): void
     {
         Storage::fake('local');
-        config()->set('centimiter.gateway.api_key', null);
+        config()->set('sentimeter.gateway.api_key', null);
 
         $student = User::factory()->students()->create();
 

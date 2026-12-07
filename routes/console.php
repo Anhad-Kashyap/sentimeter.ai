@@ -17,7 +17,7 @@ Artisan::command('inspire', function () {
 | The browser reports a chat when it closes and when its own idle timer fires,
 | but a student can close a laptop, lose signal, or walk away from an open tab.
 | This sweep catches every conversation that has gone quiet for longer than
-| `centimiter.chat.idle_timeout_minutes` and reports it, so no chat is silently
+| `sentimeter.chat.idle_timeout_minutes` and reports it, so no chat is silently
 | lost. Without `onOneServer()` every scheduler node would report the same
 | thread; `withoutOverlapping()` stops a slow run from racing the next tick.
 |

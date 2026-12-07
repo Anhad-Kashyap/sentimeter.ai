@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 class LexiconScannerTest extends TestCase
 {
     /**
-     * Mirrors `config('centimiter.risk.flag_score')`, the default threshold.
+     * Mirrors `config('sentimeter.risk.flag_score')`, the default threshold.
      */
     private const FLAG_SCORE = 30;
 

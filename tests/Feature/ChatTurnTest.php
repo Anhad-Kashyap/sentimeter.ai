@@ -328,7 +328,7 @@ class ChatTurnTest extends TestCase
 
         // Speech recognition returns whole sentences, so the typed ceiling does
         // not apply to a voice turn.
-        $long = str_repeat('a', (int) config('centimiter.chat.max_input_length') + 50);
+        $long = str_repeat('a', (int) config('sentimeter.chat.max_input_length') + 50);
 
         $this->actingAs($student)
             ->postJson(route('chat.messages.store', $conversation), [
@@ -394,7 +394,7 @@ class ChatTurnTest extends TestCase
 
         $html = $this->actingAs($student)->get(route('chat.show', $conversation))->assertOk()->getContent();
 
-        $this->assertStringContainsString(config('centimiter.agent_avatar'), $html);
+        $this->assertStringContainsString(config('sentimeter.agent_avatar'), $html);
         $this->assertStringContainsString(route('speech'), $html);
         // The voice options row was removed for a cleaner composer, and the
         // footer stays off the immersive conversation screen.

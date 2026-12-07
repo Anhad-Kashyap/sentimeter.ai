@@ -86,7 +86,7 @@ class ReportRecipientsTest extends TestCase
     #[Test]
     public function the_teacher_channel_can_be_switched_off(): void
     {
-        config()->set('centimiter.report.to_teachers', false);
+        config()->set('sentimeter.report.to_teachers', false);
 
         $teacher = User::factory()->teachers()->create(['email' => 'priya@school.test']);
 
@@ -96,7 +96,7 @@ class ReportRecipientsTest extends TestCase
     #[Test]
     public function the_student_parent_channel_can_be_switched_off(): void
     {
-        config()->set('centimiter.report.to_student', false);
+        config()->set('sentimeter.report.to_student', false);
 
         $student = User::factory()->students()->create(['guardian_email' => 'guardian@school.test']);
 
@@ -106,7 +106,7 @@ class ReportRecipientsTest extends TestCase
     #[Test]
     public function calm_reports_can_be_suppressed_when_high_risk_only_is_on(): void
     {
-        config()->set('centimiter.report.teachers_high_risk_only', true);
+        config()->set('sentimeter.report.teachers_high_risk_only', true);
 
         $student = User::factory()->students()->create(['guardian_email' => 'guardian@school.test']);
         $teacher = User::factory()->teachers()->create(['email' => 'priya@school.test']);
@@ -122,7 +122,7 @@ class ReportRecipientsTest extends TestCase
     #[Test]
     public function a_moderate_report_still_counts_as_needing_a_human(): void
     {
-        config()->set('centimiter.report.teachers_high_risk_only', true);
+        config()->set('sentimeter.report.teachers_high_risk_only', true);
 
         $student = User::factory()->students()->create(['guardian_email' => 'guardian@school.test']);
 
@@ -149,8 +149,8 @@ class ReportRecipientsTest extends TestCase
     #[Test]
     public function nobody_is_told_when_every_channel_is_switched_off(): void
     {
-        config()->set('centimiter.report.to_student', false);
-        config()->set('centimiter.report.to_teachers', false);
+        config()->set('sentimeter.report.to_student', false);
+        config()->set('sentimeter.report.to_teachers', false);
 
         $student = User::factory()->students()->create(['guardian_email' => 'guardian@school.test']);
         $teacher = User::factory()->teachers()->create();

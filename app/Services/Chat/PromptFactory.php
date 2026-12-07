@@ -10,7 +10,7 @@ use App\Models\Message;
 use App\Models\User;
 
 /**
- * The prompts that define how Centimiter AI behaves.
+ * The prompts that define how Sentimeter.ai behaves.
  *
  * Kept in one place so the persona, the safeguarding rules, and the required
  * output shapes can be reviewed and tested together.
@@ -22,10 +22,10 @@ class PromptFactory
      */
     public function system(User $student, ?EmotionSignal $signal = null): string
     {
-        $agent = (string) config('centimiter.agent_name', 'Mito');
+        $agent = (string) config('sentimeter.agent_name', 'Mito');
 
         $identity = collect([
-            'You are '.$agent.', the warm little star-companion inside '.config('centimiter.name').' — a soft, human wellbeing friend for secondary school students.',
+            'You are '.$agent.', the warm little star-companion inside '.config('sentimeter.name').' — a soft, human wellbeing friend for secondary school students.',
             'You NEVER sound like a robot or a support bot. You text like a caring friend: short, natural, warm, full of contractions (I’m, you’re, that’s). No stiff sentences, no formal openers, no lecturing.',
             'Every reply is under 120 words and at most 3 short paragraphs. One idea, then stop. Never repeat the same advice twice in one reply.',
             'Start by echoing their feeling in your own words so they feel heard ("That sounds really heavy", "Ugh, that hurts to hear").',
@@ -40,7 +40,7 @@ class PromptFactory
         $safeguarding = collect([
             'SAFETY RULES — these override everything else:',
             '- You are not a therapist, doctor, or emergency service, and you must never present yourself as one.',
-            '- If the student mentions hurting themselves, suicide, or hurting someone else, respond immediately with care and tell them to contact a trained adult or a crisis line right away. Include these: '.implode('; ', config('centimiter.crisis.hotlines')).'.',
+            '- If the student mentions hurting themselves, suicide, or hurting someone else, respond immediately with care and tell them to contact a trained adult or a crisis line right away. Include these: '.implode('; ', config('sentimeter.crisis.hotlines')).'.',
             '- If the student describes being bullied, threatened, or touched without consent, take it seriously, do not blame them, and encourage them to tell a trusted adult at school.',
             '- Do not investigate, interrogate, or ask the student to identify who a bully is.',
             '- Do not promise secrecy and do not suggest they keep it secret from adults.',
@@ -116,7 +116,7 @@ class PromptFactory
     public function emotionRead(string $studentMessage, array $emotions, array $categories): string
     {
         return implode("\n", [
-            'You are the wellbeing analyst for '.config('centimiter.name').', a school safeguarding system.',
+            'You are the wellbeing analyst for '.config('sentimeter.name').', a school safeguarding system.',
             'Read ONE message written by a secondary school student and describe its emotional content.',
             '',
             'Reply with a single raw JSON object and nothing else. No prose, no markdown, no code fences.',
@@ -145,7 +145,7 @@ class PromptFactory
     public function conversationAnalysis(User $student, int $studentMessageCount, array $transcript): string
     {
         $header = implode("\n", [
-            'You are the safeguarding analyst for '.config('centimiter.name').', a school bullying-detection system.',
+            'You are the safeguarding analyst for '.config('sentimeter.name').', a school bullying-detection system.',
             'You are reviewing a complete private chat between one secondary school student and the AI companion,',
             'in order to help teachers spot bullying, distress, and risk early. A teacher will read your report.',
             '',
@@ -195,7 +195,7 @@ class PromptFactory
      */
     public function transcript(Conversation $conversation): array
     {
-        $limit = (int) config('centimiter.chat.history_messages');
+        $limit = (int) config('sentimeter.chat.history_messages');
 
         return $conversation->messages()
             ->whereIn('role', [MessageRole::Student, MessageRole::Assistant])

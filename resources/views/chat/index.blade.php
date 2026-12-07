@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Your chats · '.config('centimiter.name'))
+@section('title', 'Your chats · '.config('sentimeter.name'))
 
 @section('content')
     <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <img src="{{ config('centimiter.agent_avatar') }}" alt="Mito"
+                <img src="{{ config('sentimeter.agent_avatar') }}" alt="Mito"
                     class="mito-avatar h-12 w-12 rounded-full bg-white object-cover shadow-lg ring-2 ring-indigo-100">
                 <div>
                     <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Your chats</h1>
@@ -33,7 +33,7 @@
 
         @if ($conversations->isEmpty())
             <div class="mt-8 animate-rise rounded-[1.75rem] border-2 border-dashed border-indigo-200 bg-white/70 p-10 text-center backdrop-blur">
-                <img src="{{ config('centimiter.agent_avatar') }}" alt="Mito"
+                <img src="{{ config('sentimeter.agent_avatar') }}" alt="Mito"
                     class="mito-avatar mx-auto h-20 w-20 rounded-full bg-white object-cover shadow-xl ring-2 ring-indigo-100">
                 <p class="mt-4 text-base font-bold text-slate-800">Mito is ready when you are ✦</p>
                 <p class="mx-auto mt-1 max-w-sm text-sm text-slate-500">

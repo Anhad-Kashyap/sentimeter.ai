@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Sign in · '.config('centimiter.name'))
+@section('title', 'Sign in · '.config('sentimeter.name'))
 
 @section('content')
     <div class="mx-auto flex max-w-md flex-col justify-center px-4 py-10 sm:px-6">
         <div class="animate-rise rounded-[1.75rem] bg-white/85 p-6 shadow-xl shadow-indigo-600/10 ring-1 ring-white backdrop-blur sm:p-8">
             <div class="flex items-center gap-3">
-                <img src="{{ config('centimiter.agent_avatar') }}" alt="Mito"
+                <img src="{{ config('sentimeter.agent_avatar') }}" alt="Mito"
                     class="mito-avatar h-12 w-12 rounded-full bg-white object-cover shadow-lg ring-2 ring-indigo-100">
                 <div>
                     <h1 class="text-xl font-bold tracking-tight text-slate-900">Welcome back</h1>

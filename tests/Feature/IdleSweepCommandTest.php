@@ -98,7 +98,7 @@ class IdleSweepCommandTest extends TestCase
     {
         Queue::fake();
 
-        config()->set('centimiter.chat.idle_timeout_minutes', 10);
+        config()->set('sentimeter.chat.idle_timeout_minutes', 10);
 
         // Quiet for five minutes, which is fine on a ten minute timeout.
         Conversation::factory()->create(['last_message_at' => now()->subMinutes(5)]);

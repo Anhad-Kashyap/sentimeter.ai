@@ -32,7 +32,7 @@ class UserController extends Controller
 
     private function deleteVoiceRecordings(int $userId): void
     {
-        $disk = (string) config('centimiter.student_voice.disk', 'local');
+        $disk = (string) config('sentimeter.student_voice.disk', 'local');
 
         $paths = Message::query()
             ->whereHas('conversation', fn ($query) => $query->where('user_id', $userId))

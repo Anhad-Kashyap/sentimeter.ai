@@ -30,7 +30,7 @@ class MessageAudioController extends Controller
 
         abort_unless($message->hasVoiceAudio(), 404, 'No recording was stored for this message.');
 
-        $disk = (string) config('centimiter.student_voice.disk', 'local');
+        $disk = (string) config('sentimeter.student_voice.disk', 'local');
 
         abort_unless(Storage::disk($disk)->exists($message->voice_audio_path), 404);
 

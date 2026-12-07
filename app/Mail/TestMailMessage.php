@@ -24,7 +24,7 @@ class TestMailMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Centimiter AI test email',
+            subject: 'Sentimeter.ai test email',
         );
     }
 
@@ -36,7 +36,7 @@ class TestMailMessage extends Mailable
         return new Content(
             text: 'mail.test-message-text',
             with: [
-                'appName' => config('centimiter.name'),
+                'appName' => config('sentimeter.name'),
             ],
         );
     }

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Chat completions against any OpenRouter-compatible gateway.
  *
- * Base URL, API key, and model ids all come from `config('centimiter.gateway')`,
+ * Base URL, API key, and model ids all come from `config('sentimeter.gateway')`,
  * so pointing the app at a different provider is a `.env` change only.
  *
  * The configured model is attempted first. Because free-tier ids come and go
@@ -28,7 +28,7 @@ class OpenRouterGateway implements AiGateway
      */
     public function complete(array $messages, array $options = []): AiGatewayResponse
     {
-        $apiKey = config('centimiter.gateway.api_key');
+        $apiKey = config('sentimeter.gateway.api_key');
 
         if (blank($apiKey)) {
             throw AiGatewayException::notConfigured();
@@ -43,7 +43,7 @@ class OpenRouterGateway implements AiGateway
             try {
                 $content = $this->requestCompletion($model, $messages, $options, (string) $apiKey);
             } catch (AiGatewayException $exception) {
-                Log::warning('Centimiter model attempt failed, trying the next model.', [
+                Log::warning('Sentimeter model attempt failed, trying the next model.', [
                     'model' => $model,
                     'reason' => $exception->getMessage(),
                 ]);
@@ -69,8 +69,8 @@ class OpenRouterGateway implements AiGateway
     public function candidateModels(): array
     {
         return array_values(array_unique(array_filter(array_merge(
-            [config('centimiter.gateway.model')],
-            config('centimiter.gateway.fallback_models', []),
+            [config('sentimeter.gateway.model')],
+            config('sentimeter.gateway.fallback_models', []),
         ))));
     }
 
@@ -80,7 +80,7 @@ class OpenRouterGateway implements AiGateway
      */
     private function requestCompletion(string $model, array $messages, array $options, string $apiKey): string
     {
-        $gateway = config('centimiter.gateway');
+        $gateway = config('sentimeter.gateway');
 
         try {
             $response = $this->http
@@ -138,8 +138,8 @@ class OpenRouterGateway implements AiGateway
     private function identityHeaders(): array
     {
         return array_filter([
-            'HTTP-Referer' => config('centimiter.site.url'),
-            'X-Title' => config('centimiter.name'),
+            'HTTP-Referer' => config('sentimeter.site.url'),
+            'X-Title' => config('sentimeter.name'),
         ]);
     }
 

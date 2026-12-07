@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $conversation->title.' · '.config('centimiter.name'))
+@section('title', $conversation->title.' · '.config('sentimeter.name'))
 
 @section('content')
     @php
@@ -15,13 +15,13 @@
             data-read-only="{{ $isFinished ? 'true' : 'false' }}"
             data-idle-seconds="{{ $idleTimeoutSeconds }}"
             data-speech-url="{{ route('speech') }}"
-            data-mito-avatar="{{ config('centimiter.agent_avatar') }}"
+            data-mito-avatar="{{ config('sentimeter.agent_avatar') }}"
             data-end-url="{{ route('chat.end', $conversation) }}"
             data-index-url="{{ route('chat.index') }}"
             data-close-url="{{ $closeBeaconUrl }}"
             data-voice-lang="{{ str_replace('_', '-', app()->getLocale()) }}"
             data-student-message-count="{{ $studentMessageCount }}"
-            data-support-line="{{ config('centimiter.crisis.hotlines')[0] ?? '' }}"
+            data-support-line="{{ config('sentimeter.crisis.hotlines')[0] ?? '' }}"
             class="group/chat flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.75rem] bg-white/85 shadow-xl shadow-indigo-600/10 ring-1 ring-white backdrop-blur">
 
             {{-- Header: who you are talking to, how Mito reads the mood, and End chat. --}}
