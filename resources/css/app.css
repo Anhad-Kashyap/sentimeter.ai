@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-mito-50: #eef2ff;
+    --color-mito-100: #e0e7ff;
+    --color-mito-500: #6366f1;
+    --color-mito-600: #4f46e5;
+    --color-mito-700: #4338ca;
+
+    --animate-rise: rise 0.5s ease-out both;
+    --animate-drift: drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* The composer grows with the message; the scroll region must not jump. */
+    [data-chat-scroll] {
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+    }
+
+    [data-voice-recording='true'] .animate-pulse-ring {
+        animation: pulse-ring 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+/* ---- Premium surface helpers ---- */
+
+/* Warm paper background with two drifting aurora blobs. Apply to <body>. */
+.app-aurora {
+    background-color: #f6f7fb;
+    background-image:
+        radial-gradient(42rem 22rem at 12% -6%, rgb(99 102 241 / 0.12), transparent 60%),
+        radial-gradient(38rem 20rem at 88% 4%, rgb(217 70 239 / 0.10), transparent 60%);
+    background-attachment: fixed;
+}
+
+.card-lift {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-2px);
+}
+
+.text-gradient {
+    background: linear-gradient(100deg, #4f46e5, #9333ea 55%, #db2777);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.35) 50%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.btn-shine:hover::after {
+    transform: translateX(120%);
+}
+
+/* ---- Mito: alive character + chat motion ---- */
+
+.mito-avatar {
+    animation: mito-float 3.2s ease-in-out infinite;
+}
+
+@keyframes mito-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2.5px) scale(1.04); }
+}
+
+.mito-msg {
+    animation: mito-pop 0.28s ease-out both;
+}
+
+@keyframes mito-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Mito's faces bounce softly while Mito is thinking, so the wait feels alive. */
+[data-mito-thinking='true'] .mito-avatar {
+    animation: mito-think 0.9s ease-in-out infinite;
+}
+
+@keyframes mito-think {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.1); }
+}
+
+/* Mito's avatars glow while the human voice is playing. */
+[data-mito-speaking='true'] .mito-avatar {
+    animation: mito-speak 1s ease-in-out infinite;
+}
+
+@keyframes mito-speak {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(139 92 246 / 0.55); transform: scale(1); }
+    50% { box-shadow: 0 0 0 9px rgb(139 92 246 / 0); transform: scale(1.08); }
+}
+
+.mito-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #818cf8;
+    display: inline-block;
+    animation: mito-bounce 1.1s infinite ease-in-out;
+}
+
+.mito-dots i:nth-child(2) { animation-delay: 0.15s; }
+.mito-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes mito-bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgb(16 185 129 / 0.5);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgb(16 185 129 / 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgb(16 185 129 / 0);
+    }
+}
+
+/* ---- Homepage interactivity ---- */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+[data-tilt] {
+    transition: transform 0.25s ease;
+    will-change: transform;
+}
+
+/* Respect a student's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
